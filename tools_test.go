@@ -255,7 +255,8 @@ func TestConvertTool(t *testing.T) {
 
 		result, err = handler(ctx, emptyRequest)
 		require.NoError(t, err)
-		assert.Nil(t, result)
+		require.NotNil(t, result)
+		assert.Equal(t, "", result.Content[0].(mcp.TextContent).Text)
 
 		// Test error return
 		errorRequest := mcp.CallToolRequest{
@@ -326,7 +327,8 @@ func TestConvertTool(t *testing.T) {
 
 		result, err = handler(ctx, nilRequest)
 		require.NoError(t, err)
-		assert.Nil(t, result)
+		require.NotNil(t, result)
+		assert.Equal(t, "", result.Content[0].(mcp.TextContent).Text)
 
 		// Test empty string pointer return
 		emptyRequest := mcp.CallToolRequest{
@@ -345,7 +347,8 @@ func TestConvertTool(t *testing.T) {
 
 		result, err = handler(ctx, emptyRequest)
 		require.NoError(t, err)
-		assert.Nil(t, result)
+		require.NotNil(t, result)
+		assert.Equal(t, "", result.Content[0].(mcp.TextContent).Text)
 
 		// Test error return
 		errorRequest := mcp.CallToolRequest{
@@ -470,7 +473,8 @@ func TestConvertTool(t *testing.T) {
 
 		result, err = handler(ctx, nilRequest)
 		require.NoError(t, err)
-		assert.Nil(t, result)
+		require.NotNil(t, result)
+		assert.Equal(t, "", result.Content[0].(mcp.TextContent).Text)
 
 		// Test error return
 		errorRequest := mcp.CallToolRequest{

@@ -212,7 +212,7 @@ func ConvertTool[T any, R any](name, description string, toolHandler ToolHandler
 			output[0].Kind() == reflect.Func
 
 		if isNilable && output[0].IsNil() {
-			return nil, nil
+			return mcp.NewToolResultText(""), nil
 		}
 
 		returnVal := output[0].Interface()
@@ -231,15 +231,12 @@ func ConvertTool[T any, R any](name, description string, toolHandler ToolHandler
 
 		// Case 3: String or *string
 		if str, ok := returnVal.(string); ok {
-			if str == "" {
-				return nil, nil
-			}
 			return mcp.NewToolResultText(str), nil
 		}
 
 		if strPtr, ok := returnVal.(*string); ok {
 			if strPtr == nil || *strPtr == "" {
-				return nil, nil
+				return mcp.NewToolResultText(""), nil
 			}
 			return mcp.NewToolResultText(*strPtr), nil
 		}
